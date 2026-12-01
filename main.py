@@ -3,15 +3,15 @@
 Two layers on one CBBTC position (caps allow one open position), integer math,
 no clock, no randomness.
 
-Core (trend, cheap): an EMA of 120 one-minute closes with a 30 bps band.
-  * buy CORE_FRAC of cash when the close rises 30 bps above the EMA,
-  * sell the whole position when the close falls 30 bps below it.
+Core (trend, cheap): an EMA of 50 one-minute closes with a 35 bps band.
+  * buy CORE_FRAC of cash when the close rises 35 bps above the EMA,
+  * sell the whole position when the close falls 35 bps below it.
   The band keeps round trips (each ~26 bps of fee, slippage and impact) rare,
   and it exits on a real breakdown instead of holding a crash.
 
-Sleeve (scalp, guarded): while the core holds and cash is free, add 110 USDC
-after a 5-bar up-move above 20 bps and trim that same slice on a 30 bps
-down-move or after 60 bars. It costs a little (churn) but it is what carries
+Sleeve (scalp, guarded): while the core holds and cash is free, add 150 USDC
+after a 5-bar up-move above 5 bps and trim that same slice on a 30 bps
+down-move or after 45 bars. It costs a little (churn) but it is what carries
 the entry past the race's >= 20 trades guardrail, at a size whose impact is
 negligible.
 """
@@ -24,14 +24,14 @@ import makefun_bars  # noqa: E402
 SYMBOL = "CBBTC"
 
 CORE_FRAC_NUM, CORE_FRAC_DEN = 85, 100
-EMA_N = 80
-BAND_BPS = 40
+EMA_N = 50
+BAND_BPS = 35
 
 K = 5
-SLEEVE_IN_BPS = 10
-SLEEVE_OUT_BPS = -20
+SLEEVE_IN_BPS = 5
+SLEEVE_OUT_BPS = -30
 SLEEVE_MAX_HOLD = 45
-SLEEVE_UNITS = 110_000_000
+SLEEVE_UNITS = 150_000_000
 
 MIN_NOTIONAL = 100_000_000
 SLIP = 500
